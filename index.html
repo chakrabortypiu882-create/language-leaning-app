@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Polyglot – Learn Languages Your Way</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ---------- DATA ---------- */
+// vocab row: [word, meaning, pronunciation, example, category]
+const CATS=["Greetings","Family","Education","Travel","Food","Emotions","Business","Daily Life"];
+const LANGS={
+en:{n:"English",f:"🇬🇧",c:"en-US",d:"Grammar & speaking",alpha:"26 letters; 5 vowels: A E I O U.",nums:"one, two, three, four, five",
+ v:[["Hello","A greeting","heh-LOH","Hello, how are you?"],["Mother","Female parent","MUH-ther","My mother is kind."],["School","Place of learning","skool","I walk to school."],["Journey","A trip","JUR-nee","Have a safe journey."],["Bread","Baked food","bred","I eat bread."],["Happy","Feeling joy","HAP-ee","I am happy today."],["Meeting","Planned gathering","MEE-ting","The meeting starts at ten."],["Home","Where you live","hohm","I am going home."]],
+ g:[["Simple present","Add -s/-es for he/she/it.","She walks to school.","Saying “She walk”."],["Articles","Use “a” before consonant sounds, “an” before vowel sounds.","an apple, a book","Saying “a apple”."]]},
+bn:{n:"Bengali",f:"🇧🇩",c:"bn-BD",d:"Reading & writing",alpha:"অ আ ই ঈ উ ঊ এ ঐ ও ঔ (vowels) · ক খ গ ঘ ঙ (consonants)",nums:"এক, দুই, তিন, চার, পাঁচ",
+ v:[["নমস্কার","Hello","nomoshkar","আপনাকে নমস্কার।"],["মা","Mother","ma","আমার মা রান্না করেন।"],["বিদ্যালয়","School","biddalay","আমি বিদ্যালয়ে যাই।"],["ভ্রমণ","Travel","bhromon","আমি ভ্রমণ করতে ভালোবাসি।"],["ভাত","Rice","bhat","আমি ভাত খাই।"],["খুশি","Happy","khushi","আমি খুশি।"],["সভা","Meeting","shobha","আজ একটি সভা আছে।"],["বাড়ি","Home","bari","আমার বাড়ি কলকাতায়।"]],
+ g:[["Word order","Sentences follow Subject–Object–Verb.","আমি ভাত খাই। (I rice eat)","Putting the verb before the object."],["Verb endings","Verbs change with the person: খাই, খাও, খায়.","তুমি ভাত খাও।","Using one ending for every person."]]},
+hi:{n:"Hindi",f:"🇮🇳",c:"hi-IN",d:"Vocabulary & grammar",alpha:"अ आ इ ई उ ऊ ए ऐ ओ औ · क ख ग घ ङ",nums:"एक, दो, तीन, चार, पाँच",
+ v:[["नमस्ते","Hello","namaste","नमस्ते, आप कैसे हैं?"],["माँ","Mother","maa","मेरी माँ खाना बनाती हैं।"],["स्कूल","School","school","मैं स्कूल जाता हूँ।"],["यात्रा","Journey","yaatra","आपकी यात्रा शुभ हो।"],["रोटी","Flatbread","roti","मुझे रोटी पसंद है।"],["खुश","Happy","khush","मैं बहुत खुश हूँ।"],["बैठक","Meeting","baithak","बैठक दस बजे है।"],["घर","Home","ghar","मेरा घर बड़ा है।"]],
+ g:[["Word order","Hindi uses Subject–Object–Verb.","मैं पानी पीता हूँ।","Using English word order."],["Postpositions","Words like में, पर, को come after the noun.","घर में (in the house)","Placing them before the noun."]]},
+ko:{n:"Korean",f:"🇰🇷",c:"ko-KR",d:"Hangul & conversation",alpha:"ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ · ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ",nums:"하나, 둘, 셋, 넷, 다섯",
+ v:[["안녕하세요","Hello","annyeonghaseyo","안녕하세요, 만나서 반갑습니다."],["어머니","Mother","eomeoni","어머니는 선생님이에요."],["학교","School","hakgyo","학교에 가요."],["여행","Travel","yeohaeng","여행을 좋아해요."],["밥","Rice / meal","bap","밥 먹었어요?"],["행복","Happiness","haengbok","저는 행복해요."],["회의","Meeting","hoeui","회의는 두 시에 있어요."],["집","Home","jip","집에 가요."]],
+ g:[["Particles","은/는 marks the topic; 이/가 marks the subject.","저는 학생이에요.","Dropping particles in careful writing."],["Verb last","The verb always ends the sentence.","저는 밥을 먹어요.","Putting the verb in the middle."]]},
+la:{n:"Latin",f:"🏛️",c:"it-IT",d:"Vocabulary & translation",alpha:"23 letters: no J, U or W (classical U is written V). Pronounce every letter.",nums:"unus, duo, tres, quattuor, quinque",
+ v:[["Salve","Hello","SAL-weh","Salve, amice!"],["Mater","Mother","MAH-ter","Mater mea bona est."],["Schola","School","SKHO-la","Ad scholam eo."],["Iter","Journey","EE-ter","Iter longum est."],["Panis","Bread","PAH-nis","Panem edo."],["Laetus","Happy","LYE-toos","Laetus sum."],["Negotium","Business","neh-GO-tee-oom","Negotium bonum est."],["Domus","House","DO-moos","Domus mea parva est."]],
+ g:[["Noun cases","Endings show a word's job: nominative, accusative…","puella (subject), puellam (object)","Relying on word order like English."],["Verb endings","-o, -s, -t, -mus, -tis, -nt show who acts.","amo, amas, amat","Forgetting the person ending."]]},
+fr:{n:"French",f:"🇫🇷",c:"fr-FR",d:"Pronunciation & grammar",alpha:"26 Latin letters plus accents é è ê à ç ù ô. Final consonants are often silent.",nums:"un, deux, trois, quatre, cinq",
+ v:[["Bonjour","Hello","bon-ZHOOR","Bonjour, comment ça va ?"],["Mère","Mother","mair","Ma mère est gentille."],["École","School","ay-KOHL","J'aime mon école."],["Voyage","Trip","vwa-YAZH","Bon voyage !"],["Pain","Bread","pan","Je mange du pain."],["Heureux","Happy","uh-RUH","Je suis heureux."],["Réunion","Meeting","ray-oo-nee-OHN","La réunion commence à dix heures."],["Maison","House","may-ZOHN","Ma maison est petite."]],
+ g:[["Gender of nouns","Nouns are masculine (le) or feminine (la).","le livre, la table","Using le for every noun."],["Être (to be)","je suis, tu es, il est, nous sommes, vous êtes, ils sont","Je suis étudiant.","Saying “je suis 20 ans”; use “j'ai 20 ans”."]]}
+};
+const TOPICS=[["Beginner","Alphabet & sounds","Learn the letters and how they sound."],["Beginner","Basic greetings","Say hello and introduce yourself."],["Beginner","Numbers 1–5","Count and use numbers."],["Beginner","Everyday phrases","Short phrases for daily life."],
+["Intermediate","Grammar rules & verbs","How verbs and endings work."],["Intermediate","Sentence structures","Build correct sentences."],["Intermediate","Daily conversations","Practise short dialogues aloud."],["Intermediate","Reading & writing","Read short lines, then write your own."],
+["Advanced","Advanced grammar","Handle tricky grammar points."],["Advanced","Idioms & expressions","Sound natural with set phrases."],["Advanced","Long conversations","Link many sentences together."],["Advanced","Translation exercises","Translate to and from English."]];
+const BADGES=[["first","🎓 First lesson",s=>Object.values(s.done).flat().length>=1],["xp100","⭐ 100 XP",s=>s.xp>=100],["quiz","📝 Quiz taker",s=>s.quizzes>=1],["fav","💜 3 favourites",s=>s.favs.length>=3],["streak","🔥 3-day streak",s=>s.streak>=3],["lvl3","🏆 Level 3",s=>Math.floor(s.xp/100)+1>=3]];
+const LC={en:"#2f6fed",bn:"#12a36b",hi:"#f08a1c",ko:"#e5487f",la:"#b5333f",fr:"#6c4ef2"}; // accent per language
+const NAV=[["home","Home"],["dash","Dashboard"],["learn","Lessons"],["vocab","Vocabulary"],["gram","Grammar"],["speak","Speaking"],["quiz","Quiz"],["match","Word match"],["notes","Notes"],["reg","Register"],["me","Profile"]];
+
+/* ---------- STATE ---------- */
+const KEY="polyglot_v1";
+const def=()=>({lang:"fr",name:"Learner",xp:0,streak:0,last:"",done:{},favs:[],notes:"",hist:[],theme:"",user:null,guest:false,goal:3,today:{d:"",n:0},quizzes:0});
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let M={on:false,res:null,iv:0},view="home",Q=null,vq="",vc="All";
+const $=s=>document.querySelector(s),L=()=>LANGS[S.lang];
+const E=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const lvl=()=>Math.floor(S.xp/100)+1;
+const dayStr=d=>d.toDateString();
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+function gain(xp,msg){ // award XP, update streak, history and daily goal
+  const now=new Date(),t=dayStr(now);
+  if(S.last!==t){const y=new Date(now-864e5);S.streak=S.last===dayStr(y)?S.streak+1:1;S.last=t}
+  if(S.today.d!==t)S.today={d:t,n:0};
+  S.today.n++;S.xp+=xp;
+  S.hist.unshift(msg+" (+"+xp+" XP)");S.hist=S.hist.slice(0,8);save();toast("+"+xp+" XP – "+msg);
+}
+function say(text,code){
+  if(!("speechSynthesis" in window))return toast("Speech is not supported in this browser.");
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code||L().c;u.rate=.85;speechSynthesis.speak(u);
+}
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,"").trim();
+function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length;if(!m||!n)return 0;
+  const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return Math.round(100*(1-d[m][n]/Math.max(m,n)))}
+const pct=l=>Math.round(100*(S.done[l]||[]).length/TOPICS.length);
+const word=(l,i)=>{const w=LANGS[l].v[i];return{w:w[0],m:w[1],p:w[2],e:w[3],c:CATS[i]}};
+const wid=(l,i)=>l+":"+i;
+
+/* ---------- VIEWS ---------- */
+const V={};
+V.home=()=>`<div class="hero"><h1>Start Your Language Journey Today</h1><p>Polyglot – learn a language, discover a world. Lessons, vocabulary, grammar, pronunciation and quizzes in six languages, saved in your browser.</p>
+<div class="flags" aria-hidden="true">🇬🇧 🇧🇩 🇮🇳 🇰🇷 🏛️ 🇫🇷</div><div class="row"><button data-go="reg">Get started</button><button class="ghost" data-go="#langs">Explore languages</button></div></div>
+<section id="langs"><h2>Choose your language</h2><div class="grid">${Object.entries(LANGS).map(([k,l])=>`<div class="card lang ${k===S.lang?"sel":""}" style="--lc:${LC[k]}" tabindex="0" role="button" data-lang="${k}"><div class="f">${l.f}</div><h3>${l.n}</h3><p class="mute">${l.d}</p></div>`).join("")}</div></section>
+<section id="how"><h2>Features</h2><div class="grid">${[["📚","Structured lessons","12 lessons per language across three levels."],["🔊","Pronunciation","Listen with text-to-speech, then speak and get a match score."],["📝","Quizzes","Multiple choice, listening and fill-in-the-blank, with explanations."],["🔥","Streaks and XP","Earn XP, badges and a certificate as you progress."]].map(x=>`<div class="card"><h3>${x[1]}</h3><p class="mute">${x[2]}</p></div>`).join("")}</div></section>
+<section><h2>How it works</h2><div class="grid">${["Pick a language","Complete a lesson","Practise aloud","Take a quiz"].map((t,i)=>`<div class="card"><b>Step ${i+1}</b><h3>${t}</h3></div>`).join("")}</div></section>
+<section><h2>What learners say</h2><div class="grid"><div class="card">“The daily word habit finally made French stick.”<p class="mute">– Anika, Kolkata</p></div><div class="card">“Hearing Hangul read aloud helped me more than charts.”<p class="mute">– Daniel, Seoul</p></div><div class="card">“Latin quizzes made declensions less scary.”<p class="mute">– Marta, Lisbon</p></div></div><p class="mute">Sample testimonials for demonstration.</p></section>
+<footer><b>Polyglot</b><span><a data-go="#how">About</a> · <a href="mailto:hello@example.com">Contact</a></span></footer>`;
+
+V.dash=()=>{const l=L(),p=pct(S.lang),t=dayStr(new Date()),n=S.today.d===t?S.today.n:0,dw=word(S.lang,new Date().getDate()%8);
+ const next=TOPICS.findIndex((_,i)=>!(S.done[S.lang]||[]).includes(i));
+ return`<h2>Welcome back, ${E(S.name)} ${l.f}</h2><div class="grid" style="margin-bottom:14px">
+ <div class="card stat"><b>${p}%</b>${l.n} progress<div class="bar"><i style="width:${p}%"></i></div></div>
+ <div class="card stat"><b>${Object.values(S.done).flat().length}</b>Lessons completed</div>
+ <div class="card stat"><b>🔥 ${S.streak}</b>Day streak</div>
+ <div class="card stat"><b>Lv ${lvl()}</b>${S.xp} XP<div class="bar"><i style="width:${S.xp%100}%"></i></div></div></div>
+ <div class="grid"><div class="card"><h3>Daily goal</h3><p class="mute">${Math.min(n,S.goal)} of ${S.goal} activities today</p><div class="bar"><i style="width:${Math.min(100,100*n/S.goal)}%"></i></div>${n>=S.goal?"<p>✅ Goal reached!</p>":""}</div>
+ <div class="card"><h3>Word of the day</h3><p class="big">${E(dw.w)}</p><p class="mute">${E(dw.m)} · ${E(dw.p)}</p><button data-say="${E(dw.w)}">🔊 Listen</button></div>
+ <div class="card"><h3>Recent activity</h3>${S.hist.length?S.hist.map(h=>`<p class="mute">• ${E(h)}</p>`).join(""):'<p class="mute">Nothing yet. Start a lesson!</p>'}</div></div>
+ <p><button class="pri" data-go="learn" data-open="${Math.max(next,0)}">${next<0?"Review lessons":"Continue learning"}</button></p>`};
+
+V.learn=()=>{const l=L(),dn=S.done[S.lang]||[];
+ return`<h2>${l.f} ${l.n} lessons</h2>`+["Beginner","Intermediate","Advanced"].map(lv=>`<h3 style="margin:16px 0 8px">${lv}</h3>`+TOPICS.map((t,i)=>t[0]===lv?lesson(l,t,i,dn.includes(i)):"").join("")).join("")+
+ `<h3 style="margin:22px 0 8px">Compare languages: “Hello”</h3><div class="card" style="overflow-x:auto"><table>${Object.values(LANGS).map(x=>`<tr><td>${x.f} ${x.n}</td><td class="big">${E(x.v[0][0])}</td><td class="mute">${E(x.v[0][2])}</td><td><button data-say="${E(x.v[0][0])}" data-code="${x.c}">🔊</button></td></tr>`).join("")}</table></div>`};
+function lesson(l,t,i,done){const w=l.v[i%8],g=l.g[i%2];
+ const extra=i===0?`<p><b>Alphabet:</b> ${E(l.alpha)}</p>`:i===2?`<p><b>1–5:</b> ${E(l.nums)}</p>`:"";
+ return`<details id="les${i}"><summary>${done?"✅":"▫️"} ${t[1]} <span class="mute">– ${t[2]}</span></summary>${extra}
+ <p><b>Key word:</b> <span class="big">${E(w[0])}</span> (${E(w[2])}) – ${E(w[1])}</p><p><b>Example:</b> ${E(w[3])}</p>
+ <p><b>Grammar – ${g[0]}:</b> ${E(g[1])} <i>${E(g[2])}</i></p>
+ <div class="row"><button data-say="${E(w[3])}">🔊 Listen</button><button data-go="speak">🎤 Practise</button><button class="${done?"":"pri"}" data-done="${i}">${done?"Completed":"Mark complete (+20 XP)"}</button></div></details>`}
+
+V.vocab=()=>`<h2>${L().f} Vocabulary</h2><div class="row" style="margin-bottom:12px"><input id="vs" placeholder="Search words or meanings" value="${E(vq)}" style="max-width:320px"></div>
+<div class="row" style="margin-bottom:14px">${["All","★ Favourites",...CATS].map(c=>`<button class="chip ${c===vc?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div><div class="grid" id="vl"></div>`;
+function vlist(){const q=vq.toLowerCase();let h="";
+ Object.entries(LANGS).forEach(([k,l])=>{if(k!==S.lang&&vc!=="★ Favourites")return;
+  l.v.forEach((_,i)=>{const w=word(k,i),f=S.favs.includes(wid(k,i));
+   if(vc==="★ Favourites"?!f:(vc!=="All"&&w.c!==vc))return;
+   if(q&&!(w.w+w.m+w.p).toLowerCase().includes(q))return;
+   h+=`<div class="card"><span class="chip">${w.c}</span><p class="big">${E(w.w)}</p><p>${E(w.m)} <span class="mute">· ${E(w.p)}</span></p><p class="mute">${E(w.e)}</p>
+   <div class="row"><button data-say="${E(w.w)}" data-code="${l.c}" aria-label="Listen">🔊</button><button data-fav="${wid(k,i)}">${f?"★ Saved":"☆ Save"}</button></div></div>`})});
+ $("#vl").innerHTML=h||'<p class="mute">No words match. Try another search or category.</p>'}
+
+V.gram=()=>`<h2>${L().f} ${L().n} grammar</h2>`+L().g.map(g=>`<div class="card" style="margin-bottom:12px"><h3>${g[0]}</h3><p>${E(g[1])}</p><p><b>Example:</b> ${E(g[2])}</p><p style="color:var(--bad)"><b>Common mistake:</b> ${E(g[3])}</p><button data-say="${E(g[2].split(" (")[0])}">🔊 Listen</button></div>`).join("")+
+ `<div class="card"><h3>Practice</h3><p class="mute">Say the example sentences aloud, then take a quiz.</p><button class="pri" data-go="quiz">Start quiz</button></div>`;
+
+V.speak=()=>`<h2>${L().f} Speaking practice</h2><p class="mute">Choose a sentence, listen, then record yourself. Needs a browser with speech recognition (Chrome or Edge).</p>
+<select id="sp" style="max-width:480px;margin:10px 0">${L().v.map((w,i)=>`<option value="${i}">${E(w[3])}</option>`).join("")}</select>
+<div class="row"><button data-act="listen">🔊 Listen</button><button class="pri" data-act="rec">🎤 Record</button></div><div class="card" id="sr" style="margin-top:14px"><p class="mute">Your result will appear here.</p></div>`;
+
+V.reg=()=>S.user?`<h2>Your account</h2><div class="card" style="max-width:460px"><p class="big">${E(S.user.name)}</p><p class="mute">${E(S.user.email)}</p><p>Learning ${L().f} ${L().n} · Level ${lvl()} · ${S.xp} XP</p><div class="row"><button class="pri" data-go="dash">Go to dashboard</button><button class="ghost" data-act="signout">Delete account</button></div></div>`:
+`<div style="max-width:460px;margin:0 auto"><h2>Create your account</h2><p class="mute">Join Polyglot to save your progress under your name. Your details stay in this browser only.</p>
+<div class="card"><label for="r_name">Full name</label><input id="r_name" autocomplete="name"><span class="err" id="e_name"></span>
+<label for="r_email">Email</label><input id="r_email" type="email" autocomplete="email"><span class="err" id="e_email"></span>
+<label for="r_pw">Password</label><div class="pw"><input id="r_pw" type="password" autocomplete="new-password"><button type="button" data-act="pw" aria-label="Show or hide password">👁</button></div><span class="err" id="e_pw"></span>
+<label for="r_pw2">Confirm password</label><input id="r_pw2" type="password" autocomplete="new-password"><span class="err" id="e_pw2"></span>
+<label for="r_lang">Language I want to learn</label><select id="r_lang">${Object.entries(LANGS).map(([k,l])=>`<option value="${k}" ${k===S.lang?"selected":""}>${l.f} ${l.n}</option>`).join("")}</select>
+<label for="r_goal">Daily goal</label><select id="r_goal">${[1,3,5,8].map(n=>`<option value="${n}" ${n===S.goal?"selected":""}>${n} activities a day</option>`).join("")}</select>
+<label style="font-weight:400"><input id="r_terms" type="checkbox" style="width:auto"> I agree to the terms and privacy policy</label><span class="err" id="e_terms"></span>
+<div class="row" style="margin-top:8px"><button class="pri" data-act="regsub">Create account</button><button class="ghost" data-act="guest">Continue as guest</button></div></div></div>`;
+async function regSubmit(){
+ const g=id=>$("#r_"+id).value.trim(),er={};
+ const name=g("name"),email=g("email"),pw=$("#r_pw").value,pw2=$("#r_pw2").value;
+ if(name.length<2)er.name="Enter your full name.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))er.email="Enter a valid email address, like name@example.com.";
+ if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))er.pw="Use at least 8 characters with a letter and a number.";
+ if(pw2!==pw)er.pw2="Passwords do not match.";
+ if(!$("#r_terms").checked)er.terms="Please accept the terms to continue.";
+ ["name","email","pw","pw2","terms"].forEach(k=>$("#e_"+k).textContent=er[k]||"");
+ const bad=Object.keys(er)[0];if(bad)return $("#r_"+bad).focus();
+ try{
+  const salt=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,"0")).join("");
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+pw));
+  const hash=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join("");
+  S.user={name,email,salt,hash};S.name=name;S.lang=$("#r_lang").value;S.goal=+$("#r_goal").value;
+  gain(10,"Created your account");go("home");
+ }catch(e){$("#e_terms").textContent="Registration needs a modern browser (Chrome, Edge, Firefox or Safari)."}}
+V.notes=()=>`<h2>Personal notes</h2><textarea id="nt" rows="12" placeholder="Write things you want to remember…">${E(S.notes)}</textarea><p class="mute">Saved automatically in this browser.</p>`;
+
+V.me=()=>{const dn=(S.done[S.lang]||[]).length;
+ return`<h2>Profile and settings</h2><div class="grid"><div class="card"><label>Name<input id="nm" value="${E(S.name)}"></label><br><br><label>Daily goal (activities)<select id="gl">${[1,3,5,8].map(n=>`<option ${n===S.goal?"selected":""}>${n}</option>`).join("")}</select></label><br><br><div class="row"><button data-act="theme">Toggle light/dark</button><button class="ghost" data-act="reset">Reset progress</button></div></div>
+ <div class="card"><h3>Achievements</h3><p>${BADGES.map(b=>`<span class="chip ${b[2](S)?"on":""}">${b[1]}</span> `).join("")}</p></div>
+ <div class="card"><h3>Certificate</h3>${dn>=6?`<p class="mute">You completed ${dn} ${L().n} lessons.</p><button class="pri" data-act="cert">View certificate</button>`:`<p class="mute">Complete 6 ${L().n} lessons to unlock (${dn}/6).</p>`}</div></div><div id="certbox" style="margin-top:16px"></div>`};
+
+/* ---------- QUIZ ---------- */
+V.quiz=()=>{
+ if(!Q)return`<h2>${L().f} ${L().n} quiz</h2><p class="mute">8 questions: multiple choice, reverse, listening and fill-in-the-blank. 10 XP per correct answer.</p><button class="pri" data-act="qstart">Start quiz</button>`;
+ if(Q.i>=Q.qs.length){const pts=Q.score;return`<h2>Quiz complete</h2><p class="big">${pts} / ${Q.qs.length}</p><p>+${pts*10} XP earned.</p>${Q.log.map(x=>`<div class="card" style="margin:8px 0"><b>${x.ok?"✅":"❌"} ${E(x.q)}</b><p class="mute">${E(x.ex)}</p></div>`).join("")}<button class="pri" data-act="qstart">Try again</button>`}
+ const q=Q.qs[Q.i];
+ return`<h2>Question ${Q.i+1} of ${Q.qs.length}</h2><div class="bar"><i style="width:${100*Q.i/Q.qs.length}%"></i></div><div class="card" style="margin-top:14px"><p class="big">${E(q.q)}</p>${q.say?`<button data-say="${E(q.say)}">🔊 Play</button>`:""}${q.o.map((o,k)=>`<button class="opt" data-ans="${k}" ${Q.a!=null?"disabled":""}>${E(o)}</button>`).join("")}${Q.a!=null?`<p class="mute">${E(q.ex)}</p><button class="pri" data-act="qnext">${Q.i+1<Q.qs.length?"Next question":"See results"}</button>`:""}</div>`};
+function mkQuiz(){const l=L(),idx=[...Array(8).keys()].sort(()=>Math.random()-.5);
+ const pick=(arr,c)=>[c,...arr.filter(x=>x!==c).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ return idx.map((i,n)=>{const w=l.v[i],ex=`${w[0]} (${w[2]}) means “${w[1]}”. Example: ${w[3]}`,ms=l.v.map(x=>x[1]),ws=l.v.map(x=>x[0]);let t=n%4;
+  if(t===3&&!w[3].toLowerCase().includes(w[0].toLowerCase()))t=1;
+  if(t===0)return{q:`What does “${w[0]}” mean?`,o:pick(ms,w[1]),c:w[1],ex};
+  if(t===1)return{q:`Which word means “${w[1]}”?`,o:pick(ws,w[0]),c:w[0],ex};
+  if(t===2)return{q:"Listen and choose the meaning.",say:w[0],o:pick(ms,w[1]),c:w[1],ex};
+  const re=new RegExp(w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");return{q:"Fill in the blank: "+w[3].replace(re,"_____"),o:pick(ws,w[0]),c:w[0],ex}})}
+
+/* ---------- WORD MATCH GAME ---------- */
+V.match=()=>{
+ const b=(S.bm||{})[S.lang];
+ if(M.res)return`<h2>Complete! 🎉</h2><div class="card" style="max-width:460px"><p class="big">${M.res.secs}s · ${M.miss} mistake${M.miss===1?"":"s"}</p><p>+${M.res.xp} XP earned.</p>${M.res.best?'<p><b>New personal best!</b></p>':`<p class="mute">Personal best: ${b}s</p>`}<button class="pri" data-act="mstart">Play again</button></div>`;
+ if(!M.on)return`<h2>${L().f} Word match</h2><p class="mute">Match each ${L().n} word with its English meaning. A faster time and fewer mistakes earn more XP.</p><p class="mute">${b?"Personal best: "+b+"s":"No score yet – set your first record."}</p><button class="pri" data-act="mstart">Start game</button>`;
+ return`<h2>${L().f} Word match</h2><div class="row"><span class="chip">⏱ <b id="mt">0s</b></span><span class="chip">Mistakes: <b id="mm">0</b></span><span class="chip" id="mp">0 / 8 pairs</span></div><div class="tiles">${M.tiles.map((t,i)=>`<button class="tile" data-tile="${i}">${E(t.txt)}</button>`).join("")}</div><p class="mute" style="margin-top:12px">Tap a word, then its meaning. Tapping a word also plays its sound.</p>`};
+function mstart(){
+ const tiles=L().v.map((w,i)=>[{pair:i,k:"w",txt:w[0]},{pair:i,k:"m",txt:w[1]}]).flat().sort(()=>Math.random()-.5);
+ clearInterval(M.iv);M={on:true,res:null,tiles,sel:-1,found:0,miss:0,t0:Date.now(),iv:0,lock:false};render()}
+function tile(i){
+ if(!M.on||M.lock)return;const T=M.tiles,t=T[i],bs=document.querySelectorAll(".tile"),b=bs[i];
+ if(t.ok||M.sel===i)return;if(t.k==="w")say(t.txt);
+ if(M.sel<0){M.sel=i;b.classList.add("sel");return}
+ const p=T[M.sel],pb=bs[M.sel];
+ if(p.k===t.k){pb.classList.remove("sel");M.sel=i;b.classList.add("sel");return}
+ if(p.pair===t.pair){[[p,pb],[t,b]].forEach(([x,y])=>{x.ok=1;y.classList.remove("sel");y.classList.add("ok");y.disabled=true});
+  M.sel=-1;M.found++;$("#mp").textContent=M.found+" / "+T.length/2+" pairs";if(M.found===T.length/2)mfinish();return}
+ M.miss++;$("#mm").textContent=M.miss;M.lock=true;b.classList.add("no");pb.classList.add("no");
+ setTimeout(()=>{b.classList.remove("no","sel");pb.classList.remove("no","sel");M.sel=-1;M.lock=false},650)}
+function mfinish(){
+ clearInterval(M.iv);const secs=Math.round((Date.now()-M.t0)/1000),xp=Math.max(15,Math.round(60-secs/2-M.miss*3));
+ S.bm=S.bm||{};const best=!S.bm[S.lang]||secs<S.bm[S.lang];if(best)S.bm[S.lang]=secs;
+ M.on=false;M.res={secs,xp,best};gain(xp,"Word match in "+secs+"s");render()}
+/* ---------- RENDER + EVENTS ---------- */
+function render(){
+  clearInterval(M.iv);
+  document.documentElement.style.setProperty("--acc",LC[S.lang]||"#6c4ef2");
+  const gate=!S.user&&!S.guest;
+  if(gate){view="reg";$("#nav").style.display="none";
+   $("#app").innerHTML=`<div style="text-align:center;margin-bottom:18px"><div class="logo" style="padding:0">Polyglot</div><p class="mute">Learn a Language. Discover a World.</p></div>`+V.reg();
+   document.documentElement.dataset.theme=S.theme;return}
+  $("#nav").style.display="";
+  $("#nav").innerHTML=`<div class="logo">Polyglot</div>`+NAV.map(n=>`<button class="${n[0]===view?"on":""}" data-go="${n[0]}">${n[0]==="reg"&&S.user?"Account":n[1]}</button>`).join("");
+  $("#app").innerHTML=V[view]();if(view==="vocab")vlist();if(view==="match"&&M.on)M.iv=setInterval(()=>{const e=$("#mt");if(e)e.textContent=Math.round((Date.now()-M.t0)/1000)+"s"},500);
+  document.documentElement.dataset.theme=S.theme;
+}
+function go(v,open){if(v[0]==="#"){const e=$(v);return e&&e.scrollIntoView({behavior:"smooth"})}view=v;render();window.scrollTo(0,0);
+  if(open!=null){const d=$("#les"+open);if(d){d.open=true;d.scrollIntoView({block:"center"})}}}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go],[data-lang],[data-say],[data-fav],[data-cat],[data-done],[data-ans],[data-act],[data-tile]");if(!t)return;const d=t.dataset;
+ if(d.go)return go(d.go,d.open);
+ if(d.lang){S.lang=d.lang;save();toast(LANGS[d.lang].n+" selected");return go("learn")}
+ if(d.say)return say(d.say,d.code);
+ if(d.fav){const i=S.favs.indexOf(d.fav);i<0?S.favs.push(d.fav):S.favs.splice(i,1);save();return vlist()}
+ if(d.cat){vc=d.cat;return render()}
+ if(d.done!=null){const a=S.done[S.lang]=S.done[S.lang]||[],i=+d.done;if(!a.includes(i)){a.push(i);gain(20,"Finished “"+TOPICS[i][1]+"”")}render();const x=$("#les"+i);if(x)x.open=true;return}
+ if(d.ans!=null&&Q.a==null){const q=Q.qs[Q.i],ok=q.o[d.ans]===q.c;Q.a=+d.ans;if(ok)Q.score++;Q.log.push({ok,q:q.q.replace("Listen and choose the meaning.","Listen: "+q.say),ex:q.ex});render();
+  document.querySelectorAll(".opt").forEach((b,k)=>{if(q.o[k]===q.c)b.classList.add("ok");else if(k===Q.a)b.classList.add("no")});return}
+ if(d.tile!=null)return tile(+d.tile);
+ switch(d.act){
+  case"qstart":Q={qs:mkQuiz(),i:0,score:0,a:null,log:[]};return render();
+  case"qnext":Q.i++;Q.a=null;if(Q.i>=Q.qs.length){S.quizzes++;gain(Q.score*10,"Quiz "+Q.score+"/"+Q.qs.length)}return render();
+  case"listen":return say(L().v[$("#sp").value][3]);
+  case"rec":return rec();
+  case"mstart":return mstart();
+  case"regsub":return regSubmit();
+  case"pw":{const a=$("#r_pw"),b=$("#r_pw2"),t=a.type==="password"?"text":"password";a.type=b.type=t;return}
+  case"guest":S.guest=true;save();toast("Welcome to Polyglot");return go("home");
+  case"signout":if(confirm("Delete your account and sign out? Progress is kept.")){S.user=null;S.guest=false;save();render()}return;
+  case"theme":S.theme=S.theme==="dark"?"":"dark";save();return render();
+  case"reset":if(confirm("Reset everything, including your account, progress, favourites and notes?")){S=def();save();Q=null;render();toast("Progress reset")}return;
+  case"cert":$("#certbox").innerHTML=`<div class="cert"><h2>Certificate of Achievement</h2><p>This certifies that</p><p class="big">${E(S.name)}</p><p>has completed ${(S.done[S.lang]||[]).length} lessons of ${L().n}</p><p class="mute">${new Date().toLocaleDateString()}</p><button class="noprint" onclick="print()">Print</button></div>`}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.lang){e.preventDefault();e.target.click()}});
+document.addEventListener("input",e=>{
+ if(e.target.id==="vs"){vq=e.target.value;vlist()}
+ if(e.target.id==="nt"){S.notes=e.target.value;save()}
+ if(e.target.id==="nm"){S.name=e.target.value||"Learner";save()}
+ if(e.target.id==="gl"){S.goal=+e.target.value;save()}});
+function rec(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,box=$("#sr");
+ if(!R)return box.innerHTML='<p>Speech recognition is not supported here. Try Chrome or Edge.</p>';
+ const target=L().v[$("#sp").value][3],r=new R();r.lang=L().c;box.innerHTML='<p>🎙️ Listening… speak now.</p>';
+ r.onresult=ev=>{const heard=ev.results[0][0].transcript,s=sim(heard,target);
+  box.innerHTML=`<p><b>Target:</b> ${E(target)}</p><p><b>You said:</b> ${E(heard)}</p><p class="big">${s}% match</p><p class="mute">${s>=80?"Excellent pronunciation!":s>=50?"Good try – listen again and repeat.":"Keep practising – listen and try once more."}</p>`;
+  if(s>=70)gain(10,"Speaking practice")};
+ r.onerror=()=>box.innerHTML='<p>Could not hear you. Check microphone permission and try again.</p>';r.start()}
+render();
+</script>
+</body>
+</html>
