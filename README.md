@@ -8,11 +8,12 @@ A multilingual language-learning web app built with plain HTML, CSS and JavaScri
 
 | File | Purpose |
 |------|---------|
-| `index.html` | The app: page structure and all JavaScript (inline `<script>`) |
-| `style.css` | All styling: themes, layout, animations, responsive rules |
+| `index.html` | The app: page structure, JavaScript, and the stylesheet (inlined so it works on any host) |
+| `style.css` | The same stylesheet as a standalone file, for editing or reuse |
+| `render.yaml` | Optional Render static-site settings |
 | `README.md` | This guide |
 
-Keep `index.html` and `style.css` in the same folder.
+`index.html` is self-contained and runs on its own. If you edit styles, change them in `index.html` (or copy your edited `style.css` back into its `<style>` block) so the two stay in sync.
 
 ## How to run
 
@@ -35,6 +36,20 @@ An internet connection is optional. It only loads the Google Fonts (Cormorant Ga
 - **Gamification:** XP, levels (every 100 XP), streaks, achievement badges, printable certificate (unlocks after 6 lessons in a language).
 - **Extras:** notes, compare "Hello" in all six languages, light/dark mode, profile settings, reset option.
 - **Design:** each language has its own accent colour; the layout is responsive for desktop, tablet and mobile.
+
+## Deploying on Render
+
+1. Put `index.html` (and the other files) in a GitHub repository. `index.html` must be at the folder you publish.
+2. In Render choose **New → Static Site** and connect the repository.
+3. Leave **Build Command** empty (or `echo done`) and set **Publish Directory** to `.` (the folder that contains `index.html`). If the files are inside a subfolder, use that folder's name, for example `polyglot`.
+4. Deploy, then open the `.onrender.com` URL.
+
+**If the page looks broken:**
+- Make sure the file is named exactly `index.html` (lowercase, with the `.html` extension).
+- Check that the Publish Directory points to the folder that holds `index.html`; a wrong folder gives "Not Found" or an old page.
+- Hard-refresh (Ctrl+Shift+R) or use a private window to bypass cached copies.
+- Open the browser console (F12) and check for errors.
+- Use HTTPS (Render does by default); registration relies on the browser's secure crypto features.
 
 ## How progress is saved
 

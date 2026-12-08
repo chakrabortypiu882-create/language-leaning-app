@@ -1,0 +1,7 @@
+# Optional: Render Blueprint for a free static site
+services:
+  - type: web
+    name: polyglot
+    runtime: static
+    buildCommand: echo "no build needed"
+    staticPublishPath: .
