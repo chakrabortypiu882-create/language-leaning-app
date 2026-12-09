@@ -11,7 +11,7 @@
 :root{--bg:#f8f6fb;--card:#fff;--ink:#241d3b;--mute:#6f6a83;--pri:#3b2a6b;--pri2:#9a86c9;--soft:#efeaf7;--line:#e3dded;--gold:#a8884f;--ok:#1f7a58;--bad:#b83a52;--pbtn:#fff;--hero:#241d3b;--sh:0 1px 2px rgba(36,29,59,.05),0 8px 24px rgba(36,29,59,.05);--r:10px;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
 :root[data-theme=dark]{--bg:#14101f;--card:#1c1730;--ink:#efeaf8;--mute:#a49eba;--pri:#b9a6ef;--soft:#272042;--line:#322a50;--gold:#cdb07a;--pbtn:#14101f;--hero:#1c1730;--sh:0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.55 "Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+body{font:16px/1.55 "Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
 h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:1.6rem;margin-bottom:12px}h3{font-size:1.1rem}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--soft);color:var(--ink);transition:.15s}
@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1p
 .cert{border:6px double var(--pri);padding:34px;text-align:center;background:var(--card);border-radius:12px}
 footer{border-top:1px solid var(--line);padding-top:18px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}footer a{color:var(--pri);cursor:pointer}
 /* classy refinement */
-body{font-family:"Figtree","Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR",system-ui,sans-serif}
+body{font-family:"Figtree","Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif}
 h1,h2,h3,.logo,.stat b{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 h1{font-weight:500;font-size:clamp(2.6rem,6vw,4.2rem)}h2{font-size:2.05rem;font-weight:500;margin-bottom:18px}h3{font-size:1.3rem}
 main{padding:40px 36px;max-width:1040px}
@@ -178,13 +178,31 @@ la:{n:"Latin",f:"🏛️",c:"it-IT",d:"Vocabulary & translation",alpha:"23 lette
  g:[["Noun cases","Endings show a word's job: nominative, accusative…","puella (subject), puellam (object)","Relying on word order like English."],["Verb endings","-o, -s, -t, -mus, -tis, -nt show who acts.","amo, amas, amat","Forgetting the person ending."]]},
 fr:{n:"French",f:"🇫🇷",c:"fr-FR",d:"Pronunciation & grammar",alpha:"26 Latin letters plus accents é è ê à ç ù ô. Final consonants are often silent.",nums:"un, deux, trois, quatre, cinq",
  v:[["Bonjour","Hello","bon-ZHOOR","Bonjour, comment ça va ?"],["Mère","Mother","mair","Ma mère est gentille."],["École","School","ay-KOHL","J'aime mon école."],["Voyage","Trip","vwa-YAZH","Bon voyage !"],["Pain","Bread","pan","Je mange du pain."],["Heureux","Happy","uh-RUH","Je suis heureux."],["Réunion","Meeting","ray-oo-nee-OHN","La réunion commence à dix heures."],["Maison","House","may-ZOHN","Ma maison est petite."]],
- g:[["Gender of nouns","Nouns are masculine (le) or feminine (la).","le livre, la table","Using le for every noun."],["Être (to be)","je suis, tu es, il est, nous sommes, vous êtes, ils sont","Je suis étudiant.","Saying “je suis 20 ans”; use “j'ai 20 ans”."]]}
+ g:[["Gender of nouns","Nouns are masculine (le) or feminine (la).","le livre, la table","Using le for every noun."],["Être (to be)","je suis, tu es, il est, nous sommes, vous êtes, ils sont","Je suis étudiant.","Saying “je suis 20 ans”; use “j'ai 20 ans”."]]},
+ja:{n:"Japanese",f:"🇯🇵",c:"ja-JP",d:"Kana & conversation",alpha:"Hiragana: あ い う え お · か き く け こ · さ し す せ そ. Katakana and kanji come later.",nums:"いち (ichi), に (ni), さん (san), よん (yon), ご (go)",
+ v:[["こんにちは","Hello","konnichiwa","こんにちは、お元気ですか？"],["お母さん","Mother","okaasan","お母さんは優しいです。"],["学校","School","gakkou","学校に行きます。"],["旅行","Travel","ryokou","旅行が好きです。"],["ごはん","Rice / meal","gohan","ごはんを食べます。"],["嬉しい","Happy","ureshii","とても嬉しいです。"],["会議","Meeting","kaigi","会議は十時です。"],["家","Home","ie","家に帰ります。"]],
+ g:[["Word order","Japanese is Subject–Object–Verb; the verb ends the sentence.","私はりんごを食べます。","Putting the verb in the middle."],["Particles","は marks the topic, を the object, に the direction.","学校に行きます。","Mixing up は and を."]]},
+es:{n:"Spanish",f:"🇪🇸",c:"es-ES",d:"Speaking & grammar",alpha:"27 letters including ñ. Vowels are always short and clear: a e i o u.",nums:"uno, dos, tres, cuatro, cinco",
+ v:[["Hola","Hello","OH-la","Hola, ¿cómo estás?"],["Madre","Mother","MAH-dreh","Mi madre es amable."],["Escuela","School","es-KWEH-la","Voy a la escuela."],["Viaje","Trip","BYAH-heh","Buen viaje."],["Pan","Bread","pahn","Como pan."],["Feliz","Happy","feh-LEES","Estoy feliz."],["Reunión","Meeting","reh-oo-NYOHN","La reunión es a las diez."],["Casa","House","KAH-sa","Mi casa es pequeña."]],
+ g:[["Gender of nouns","Nouns are masculine (el) or feminine (la).","el libro, la mesa","Using el for every noun."],["Ser vs. estar","Ser is for identity; estar is for state or place.","Soy estudiante. Estoy cansado.","Using ser for feelings."]]},
+de:{n:"German",f:"🇩🇪",c:"de-DE",d:"Grammar & vocabulary",alpha:"26 letters plus ä ö ü ß. Nouns are always capitalised.",nums:"eins, zwei, drei, vier, fünf",
+ v:[["Hallo","Hello","HAH-loh","Hallo, wie geht's?"],["Mutter","Mother","MOO-ter","Meine Mutter ist freundlich."],["Schule","School","SHOO-leh","Ich gehe zur Schule."],["Reise","Trip","RYE-zeh","Gute Reise!"],["Brot","Bread","broht","Ich esse Brot."],["Glücklich","Happy","GLUEK-likh","Ich bin glücklich."],["Besprechung","Meeting","beh-SHPREH-khoong","Die Besprechung beginnt um zehn."],["Haus","House","hows","Mein Haus ist klein."]],
+ g:[["Three genders","Nouns are der (m), die (f) or das (n).","der Mann, die Frau, das Kind","Guessing the gender; learn it with each noun."],["Verb in second place","In main clauses the conjugated verb is the second element.","Heute gehe ich zur Schule.","Putting the verb third."]]},
+it:{n:"Italian",f:"🇮🇹",c:"it-IT",d:"Pronunciation & phrases",alpha:"21 letters; j k w x y appear only in loanwords. Double consonants are held longer.",nums:"uno, due, tre, quattro, cinque",
+ v:[["Ciao","Hello","chow","Ciao, come stai?"],["Madre","Mother","MAH-dreh","Mia madre è gentile."],["Scuola","School","SKWOH-la","Vado a scuola."],["Viaggio","Trip","vee-AHD-joh","Buon viaggio!"],["Pane","Bread","PAH-neh","Mangio il pane."],["Felice","Happy","feh-LEE-cheh","Sono felice."],["Riunione","Meeting","ree-oo-NYOH-neh","La riunione è alle dieci."],["Casa","House","KAH-za","La mia casa è piccola."]],
+ g:[["Gender and articles","Nouns are masculine (il) or feminine (la).","il libro, la casa","Using il for feminine nouns."],["Essere (to be)","sono, sei, è, siamo, siete, sono","Sono studente.","Confusing è (is) with e (and)."]]},
+zh:{n:"Mandarin Chinese",f:"🇨🇳",c:"zh-CN",d:"Characters & tones",alpha:"Chinese uses characters (汉字), not an alphabet. Pinyin spells the sounds; four tones change meaning: mā má mǎ mà.",nums:"一 (yī), 二 (èr), 三 (sān), 四 (sì), 五 (wǔ)",
+ v:[["你好","Hello","nǐ hǎo","你好，你好吗？"],["妈妈","Mother","māma","妈妈很善良。"],["学校","School","xuéxiào","我去学校。"],["旅行","Travel","lǚxíng","我喜欢旅行。"],["米饭","Rice","mǐfàn","我吃米饭。"],["高兴","Happy","gāoxìng","我很高兴。"],["会议","Meeting","huìyì","会议在十点。"],["家","Home","jiā","我回家。"]],
+ g:[["No verb conjugation","Verbs do not change with person or tense; time words show when.","我昨天去学校。","Looking for verb endings."],["Measure words","Numbers need a measure word before the noun.","一个人 (one person)","Leaving out the measure word."]]},
+ru:{n:"Russian",f:"🇷🇺",c:"ru-RU",d:"Cyrillic & conversation",alpha:"33 letters in the Cyrillic alphabet: А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я.",nums:"один, два, три, четыре, пять",
+ v:[["Привет","Hello","pree-VYET","Привет, как дела?"],["Мама","Mother","MA-ma","Моя мама добрая."],["Школа","School","SHKO-la","Школа рядом с домом."],["Путешествие","Travel","poo-tee-SHEST-vee-ye","Путешествие было долгим."],["Хлеб","Bread","khleb","Я ем хлеб."],["Счастливый","Happy","shas-LEE-vy","Он очень счастливый."],["Встреча","Meeting","VSTRE-cha","Встреча в десять часов."],["Дом","House","dom","Мой дом маленький."]],
+ g:[["Three genders and cases","Nouns are masculine, feminine or neuter, and endings change with six cases.","книга → книгу (object)","Using the dictionary form everywhere."],["No articles","Russian has no a/the; context shows the meaning.","Я читаю книгу.","Adding words for “a” or “the”."]]}
 };
 const TOPICS=[["Beginner","Alphabet & sounds","Learn the letters and how they sound."],["Beginner","Basic greetings","Say hello and introduce yourself."],["Beginner","Numbers 1–5","Count and use numbers."],["Beginner","Everyday phrases","Short phrases for daily life."],
 ["Intermediate","Grammar rules & verbs","How verbs and endings work."],["Intermediate","Sentence structures","Build correct sentences."],["Intermediate","Daily conversations","Practise short dialogues aloud."],["Intermediate","Reading & writing","Read short lines, then write your own."],
 ["Advanced","Advanced grammar","Handle tricky grammar points."],["Advanced","Idioms & expressions","Sound natural with set phrases."],["Advanced","Long conversations","Link many sentences together."],["Advanced","Translation exercises","Translate to and from English."]];
 const BADGES=[["first","🎓 First lesson",s=>Object.values(s.done).flat().length>=1],["xp100","⭐ 100 XP",s=>s.xp>=100],["quiz","📝 Quiz taker",s=>s.quizzes>=1],["fav","💜 3 favourites",s=>s.favs.length>=3],["streak","🔥 3-day streak",s=>s.streak>=3],["lvl3","🏆 Level 3",s=>Math.floor(s.xp/100)+1>=3]];
-const LC={en:"#2f6fed",bn:"#12a36b",hi:"#f08a1c",ko:"#e5487f",la:"#b5333f",fr:"#6c4ef2"}; // accent per language
+const LC={en:"#2f6fed",bn:"#12a36b",hi:"#f08a1c",ko:"#e5487f",la:"#9b2d3a",fr:"#6c4ef2",ja:"#d93a2b",es:"#0e8f9a",de:"#8a5a2b",it:"#6f9a1a",zh:"#b8860b",ru:"#2a3f8f"}; // accent per language
 const NAV=[["home","Home"],["dash","Dashboard"],["learn","Lessons"],["vocab","Vocabulary"],["gram","Grammar"],["speak","Speaking"],["quiz","Quiz"],["match","Word match"],["notes","Notes"],["reg","Register"],["me","Profile"]];
 
 /* ---------- STATE ---------- */
@@ -220,8 +238,8 @@ const wid=(l,i)=>l+":"+i;
 
 /* ---------- VIEWS ---------- */
 const V={};
-V.home=()=>`<div class="hero"><h1>Start Your Language Journey Today</h1><p>Polyglot – learn a language, discover a world. Lessons, vocabulary, grammar, pronunciation and quizzes in six languages, saved in your browser.</p>
-<div class="flags" aria-hidden="true">🇬🇧 🇧🇩 🇮🇳 🇰🇷 🏛️ 🇫🇷</div><div class="row"><button data-go="reg">Get started</button><button class="ghost" data-go="#langs">Explore languages</button></div></div>
+V.home=()=>`<div class="hero"><h1>Start Your Language Journey Today</h1><p>Polyglot – learn a language, discover a world. Lessons, vocabulary, grammar, pronunciation and quizzes in twelve languages, saved in your browser.</p>
+<div class="flags" aria-hidden="true">🇬🇧 🇧🇩 🇮🇳 🇰🇷 🏛️ 🇫🇷 🇯🇵 🇪🇸 🇩🇪 🇮🇹 🇨🇳 🇷🇺</div><div class="row"><button data-go="reg">Get started</button><button class="ghost" data-go="#langs">Explore languages</button></div></div>
 <section id="langs"><h2>Choose your language</h2><div class="grid">${Object.entries(LANGS).map(([k,l])=>`<div class="card lang ${k===S.lang?"sel":""}" style="--lc:${LC[k]}" tabindex="0" role="button" data-lang="${k}"><div class="f">${l.f}</div><h3>${l.n}</h3><p class="mute">${l.d}</p></div>`).join("")}</div></section>
 <section id="how"><h2>Features</h2><div class="grid">${[["📚","Structured lessons","12 lessons per language across three levels."],["🔊","Pronunciation","Listen with text-to-speech, then speak and get a match score."],["📝","Quizzes","Multiple choice, listening and fill-in-the-blank, with explanations."],["🔥","Streaks and XP","Earn XP, badges and a certificate as you progress."]].map(x=>`<div class="card"><h3>${x[1]}</h3><p class="mute">${x[2]}</p></div>`).join("")}</div></section>
 <section><h2>How it works</h2><div class="grid">${["Pick a language","Complete a lesson","Practise aloud","Take a quiz"].map((t,i)=>`<div class="card"><b>Step ${i+1}</b><h3>${t}</h3></div>`).join("")}</div></section>
@@ -292,7 +310,7 @@ async function regSubmit(){
   const salt=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,"0")).join("");
   const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+pw));
   const hash=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join("");
-  S.user={name,email,salt,hash};S.name=name;S.lang=$("#r_lang").value;S.goal=+$("#r_goal").value;
+  S.user={name,email,salt,hash};S.name=name;if(S.lang!==$("#r_lang").value)resetPlay();S.lang=$("#r_lang").value;S.goal=+$("#r_goal").value;
   gain(10,"Created your account");go("home");
  }catch(e){$("#e_terms").textContent="Registration needs a modern browser (Chrome, Edge, Firefox or Safari)."}}
 V.notes=()=>`<h2>Personal notes</h2><textarea id="nt" rows="12" placeholder="Write things you want to remember…">${E(S.notes)}</textarea><p class="mute">Saved automatically in this browser.</p>`;
@@ -323,6 +341,7 @@ V.match=()=>{
  if(M.res)return`<h2>Complete! 🎉</h2><div class="card" style="max-width:460px"><p class="big">${M.res.secs}s · ${M.miss} mistake${M.miss===1?"":"s"}</p><p>+${M.res.xp} XP earned.</p>${M.res.best?'<p><b>New personal best!</b></p>':`<p class="mute">Personal best: ${b}s</p>`}<button class="pri" data-act="mstart">Play again</button></div>`;
  if(!M.on)return`<h2>${L().f} Word match</h2><p class="mute">Match each ${L().n} word with its English meaning. A faster time and fewer mistakes earn more XP.</p><p class="mute">${b?"Personal best: "+b+"s":"No score yet – set your first record."}</p><button class="pri" data-act="mstart">Start game</button>`;
  return`<h2>${L().f} Word match</h2><div class="row"><span class="chip">⏱ <b id="mt">0s</b></span><span class="chip">Mistakes: <b id="mm">0</b></span><span class="chip" id="mp">0 / 8 pairs</span></div><div class="tiles">${M.tiles.map((t,i)=>`<button class="tile" data-tile="${i}">${E(t.txt)}</button>`).join("")}</div><p class="mute" style="margin-top:12px">Tap a word, then its meaning. Tapping a word also plays its sound.</p>`};
+function resetPlay(){Q=null;clearInterval(M.iv);M={on:false,res:null,iv:0}} // clear quiz and game when the language changes
 function mstart(){
  const tiles=L().v.map((w,i)=>[{pair:i,k:"w",txt:w[0]},{pair:i,k:"m",txt:w[1]}]).flat().sort(()=>Math.random()-.5);
  clearInterval(M.iv);M={on:true,res:null,tiles,sel:-1,found:0,miss:0,t0:Date.now(),iv:0,lock:false};render()}
@@ -358,7 +377,7 @@ function go(v,open){if(v[0]==="#"){const e=$(v);return e&&e.scrollIntoView({beha
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-go],[data-lang],[data-say],[data-fav],[data-cat],[data-done],[data-ans],[data-act],[data-tile]");if(!t)return;const d=t.dataset;
  if(d.go)return go(d.go,d.open);
- if(d.lang){S.lang=d.lang;save();toast(LANGS[d.lang].n+" selected");return go("learn")}
+ if(d.lang){if(S.lang!==d.lang)resetPlay();S.lang=d.lang;save();toast(LANGS[d.lang].n+" selected");return go("learn")}
  if(d.say)return say(d.say,d.code);
  if(d.fav){const i=S.favs.indexOf(d.fav);i<0?S.favs.push(d.fav):S.favs.splice(i,1);save();return vlist()}
  if(d.cat){vc=d.cat;return render()}

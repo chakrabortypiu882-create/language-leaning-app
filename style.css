@@ -1,8 +1,9 @@
+/* Polyglot – styles. Same stylesheet as inlined in index.html */
 /* Polyglot – styles. Loaded by index.html */
 :root{--bg:#f8f6fb;--card:#fff;--ink:#241d3b;--mute:#6f6a83;--pri:#3b2a6b;--pri2:#9a86c9;--soft:#efeaf7;--line:#e3dded;--gold:#a8884f;--ok:#1f7a58;--bad:#b83a52;--pbtn:#fff;--hero:#241d3b;--sh:0 1px 2px rgba(36,29,59,.05),0 8px 24px rgba(36,29,59,.05);--r:10px;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
 :root[data-theme=dark]{--bg:#14101f;--card:#1c1730;--ink:#efeaf8;--mute:#a49eba;--pri:#b9a6ef;--soft:#272042;--line:#322a50;--gold:#cdb07a;--pbtn:#14101f;--hero:#1c1730;--sh:0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.55 "Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+body{font:16px/1.55 "Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
 h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:1.6rem;margin-bottom:12px}h3{font-size:1.1rem}
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--soft);color:var(--ink);transition:.15s}
@@ -38,7 +39,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 8px;border-bottom:1p
 .cert{border:6px double var(--pri);padding:34px;text-align:center;background:var(--card);border-radius:12px}
 footer{border-top:1px solid var(--line);padding-top:18px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}footer a{color:var(--pri);cursor:pointer}
 /* classy refinement */
-body{font-family:"Figtree","Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR",system-ui,sans-serif}
+body{font-family:"Figtree","Segoe UI","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans KR","Noto Sans JP","Noto Sans SC",system-ui,sans-serif}
 h1,h2,h3,.logo,.stat b{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 h1{font-weight:500;font-size:clamp(2.6rem,6vw,4.2rem)}h2{font-size:2.05rem;font-weight:500;margin-bottom:18px}h3{font-size:1.3rem}
 main{padding:40px 36px;max-width:1040px}

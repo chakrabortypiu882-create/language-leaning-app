@@ -2,7 +2,7 @@
 
 A multilingual language-learning web app built with plain HTML, CSS and JavaScript. No frameworks, no build step, no server.
 
-**Languages:** English, Bengali, Hindi, Korean, Latin, French.
+**Languages (12):** English, Bengali, Hindi, Korean, Latin, French, Japanese, Spanish, German, Italian, Mandarin Chinese, Russian.
 
 ## Files
 
@@ -25,7 +25,7 @@ An internet connection is optional. It only loads the Google Fonts (Cormorant Ga
 ## Features
 
 - **Register first:** the app opens on a registration page (name, email, password, language, daily goal). "Continue as guest" skips it.
-- **Home:** hero, six language cards, features, how it works, testimonials, footer.
+- **Home:** hero, twelve language cards, features, how it works, testimonials, footer.
 - **Dashboard:** progress %, lessons completed, streak, level and XP, daily goal, word of the day, recent activity.
 - **Lessons:** 12 per language (4 Beginner, 4 Intermediate, 4 Advanced), expandable, each with a key word, example, grammar point, audio and a "mark complete" button.
 - **Vocabulary:** 8 words per language across 8 categories, with pronunciation, example sentence, audio, favourites, search and category filter.
@@ -34,7 +34,7 @@ An internet connection is optional. It only loads the Google Fonts (Cormorant Ga
 - **Quiz:** 8 questions per round (multiple choice, reverse, listening, fill-in-the-blank) with explanations and XP.
 - **Word match:** a timed matching game with a personal best per language.
 - **Gamification:** XP, levels (every 100 XP), streaks, achievement badges, printable certificate (unlocks after 6 lessons in a language).
-- **Extras:** notes, compare "Hello" in all six languages, light/dark mode, profile settings, reset option.
+- **Extras:** notes, compare "Hello" in all twelve languages, light/dark mode, profile settings, reset option.
 - **Design:** each language has its own accent colour; the layout is responsive for desktop, tablet and mobile.
 
 ## Deploying on Render
